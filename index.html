@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basketboll - Pasioni i Kuq e Zi</title>
+    <style>
+        /* --- CSS STILIZIMI --- */
+        
+        /* Importimi i Fonteve */
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400&display=swap');
+
+        :root {
+            --kuq: #E63946;
+            --zi: #1D3557;
+            --bardh: #F1FAEE;
+            --portokalli: #F4A261;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--zi);
+            color: var(--bardh);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--kuq) 0%, #9e2a2b 100%);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--portokalli);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+            animation: slideDown 1s ease-out;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Navigimi */
+        nav {
+            background-color: rgba(0,0,0,0.2);
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: var(--bardh);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-family: 'Oswald', sans-serif;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--portokalli);
+        }
+
+        /* Permbajtja Kryesore */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background-color: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--portokalli);
+        }
+
+        .card h2 {
+            font-family: 'Oswald', sans-serif;
+            color: var(--portokalli);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--kuq);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .card ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card ul li::before {
+            content: "🏀 ";
+            margin-right: 8px;
+        }
+
+        /* Seksioni Interaktiv */
+        .interactive-section {
+            grid-column: 1 / -1; /* Zgjerohet ne te dy kolonat */
+            text-align: center;
+            background: radial-gradient(circle at center, #2a4d69 0%, var(--zi) 100%);
+        }
+
+        .basketball-container {
+            margin: 20px 0;
+            position: relative;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .basketball {
+            width: 100px;
+            height: 100px;
+            background-color: var(--portokalli);
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.5), 0 10px 20px rgba(0,0,0,0.3);
+            transition: transform 0.1s;
+            /* Vijat e topit */
+            background-image: 
+                radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2) 0%, transparent 20%),
+                repeating-linear-gradient(45deg, transparent, transparent 10px, #222 10px, #222 12px);
+        }
+
+        .basketball::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -5%;
+            width: 110%;
+            height: 5px;
+            background-color: #222;
+            transform: translateY(-50%);
+        }
+
+        .basketball::after {
+            content: '';
+            position: absolute;
+            top: -5%;
+            left: 50%;
+            width: 5px;
+            height: 110%;
+            background-color: #222;
+            transform: translateX(-50%);
+        }
+
+        .basketball:active {
+            transform: scale(0.95);
+        }
+
+        .basketball.jump {
+            animation: bounce 0.5s ease;
+        }
+
+        .score-display {
+            font-size: 3rem;
+            font-family: 'Oswald', sans-serif;
+            color: var(--kuq);
+            margin-top: 10px;
+        }
+
+        .btn {
+            background-color: var(--kuq);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #d62839;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background-color: #111;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Animacionet */
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-50px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Bota e Basketbollit</h1>
+        <p>Stili, pasioni dhe energjia në çdo kërcim</p>
+    </header>
+
+    <!-- Navigimi -->
+    <nav>
+        <a href="#home">Kryefaqja</a>
+        <a href="#lojtaret">Lojtarët</a>
+        <a href="#kampione">Kampionët</a>
+        <a href="#kontakt">Kontakt</a>
+    </nav>
+
+    <!-- Permbajtja -->
+    <div class="container">
+        
+        <!-- Kartela 1: Informacion -->
+        <div class="card">
+            <h2>Rreth Lojës</h2>
+            <p>Basketbolli është një sport i shpejtë dhe dinamik që kërkon forcë, shpejtësi dhe inteligjencë taktike. Inventuar në vitin 1891, ai është bërë një nga sportet më të popullarizuara në botë.</p>
+            <ul>
+                <li>5 Lojtarë për skuadër</li>
+                <li>Kohe 4 periudha x 12 min</li>
+                <li>Qelli: Hedhja e topit në kosh</li>
+            </ul>
+        </div>
+
+        <!-- Kartela 2: Ekipet e Famshme -->
+        <div class="card">
+            <h2>Ekipet Legjendare</h2>
+            <p>Në historinë e NBA dhe EuroLeague, disa skuadra kanë dominuar skenën:</p>
+            <ul>
+                <li>Chicago Bulls (Jordan Era)</li>
+                <li>Los Angeles Lakers</li>
+                <li>Boston Celtics</li>
+                <li>Real Madrid (Euro)</li>
+            </ul>
+        </div>
+
+        <!-- Seksioni Interaktiv: JavaScript -->
+        <div class="card interactive-section">
+            <h2>Stërvitje Interaktive</h2>
+            <p>Kliko topin e basketbollit për të praktikuar hedhjet! Sa më shpejt të klikosh, aq më shumë pikë do të grumbullosh.</p>
+            
+            <div class="basketball-container">
+                <div class="basketball" id="basketball" onclick="increaseScore()"></div>
+            </div>
+
+            <div>
+                <p>Pikët e Stërvitjes:</p>
+                <div class="score-display" id="score">0</div>
+            </div>
+
+            <button class="btn" onclick="resetScore()">Rivendos Pikët</button>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 Projekt Shkollor - HTML, CSS & JavaScript</p>
+        <p>Krijuar me ❤️ për basketbollin</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Variablat
+        let score = 0;
+        const scoreElement = document.getElementById('score');
+        const basketball = document.getElementById('basketball');
+
+        // Funksioni per te rritur piket
+        function increaseScore() {
+            // Rrit piket
+            score++;
+            
+            // Perditeso tekstin ne ekran
+            scoreElement.innerText = score;
+            
+            // Shto efektin vizual te kercimit (animacioni CSS)
+            basketball.classList.remove('jump');
+            void basketball.offsetWidth; // Kjo e "rifreskon" DOM-in per te lejuar ri-animimin
+            basketball.classList.add('jump');
+
+            // Ndrysho ngjyren e tekstit per efekt
+            if(score % 10 === 0) {
+                scoreElement.style.color = '#2ecc71'; // Jeshile per milestone
+                setTimeout(() => {
+                    scoreElement.style.color = '#E63946'; // Kthehu ne te kuqe
+                }, 500);
+                alert("Shkëlqyer! Arrite " + score + " pikë!");
+            }
+        }
+
+        // Funksioni per te rivendosur piket
+        function resetScore() {
+            score = 0;
+            scoreElement.innerText = score;
+            console.log("Pikët u rivendosën.");
+        }
+
+        // Shto nje event listener per tastieren (Opsionale - shtese interaktiviteti)
+        document.addEventListener('keydown', function(event) {
+            if(event.code === 'Space') {
+                increaseScore();
+            }
+        });
+    </script>
+
+</body>
+</html>
